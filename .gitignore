@@ -1,0 +1,51 @@
+# ---------- Data ----------
+data/                     # raw drone footage, extracted frames
+*.MP4
+*.SRT                     # DJI telemetry
+datasets/
+
+# ---------- COLMAP intermediates ----------
+*.db                      # database.db — binary, huge, rebuilt in minutes
+sparse/
+dense/
+colmap_out/
+
+# ---------- 3DGS outputs ----------
+outputs/
+*.ply                     # splat exports; hundreds of MB
+*.splat
+*.ckpt
+*.pt                      # torch checkpoints
+*.npz                     # your frozen NPZ interface files — regenerable, keep out
+
+# ---------- Logs / runs ----------
+logs/
+runs/
+wandb/
+nohup.out
+*.log
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# ---------- Secrets (# JupyterHub tokens, AWS keys) ----------
+.env                      
+*.pem
+secrets/
+
+# ---------- Editor / OS ----------
+.vscode/
+.idea/
+.DS_Store                 # macOS
+Thumbs.db                 # Windows
+
+# ---------- Exceptions: force-include things the rules above would swallow ----------
+!configs/*.yaml
+!tests/fixtures/**        # tiny toy inputs are fine to commit
